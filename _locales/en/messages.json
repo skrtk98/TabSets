@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Tab Sets – Save and Restore Tabs"
+  },
+  "appDesc": {
+    "message": "Save the tabs and tab groups of your windows under a name, and reopen them later in new windows."
+  },
+  "actionTitle": {
+    "message": "Save and restore tabs"
+  }
+}

@@ -47,11 +47,14 @@ async function act(fn) {
 const fmtCount = (c) =>
   c ? [c.windows > 1 ? `${c.windows} ウィンドウ` : '', c.groups ? `${c.groups} グループ` : '', `${c.tabs} タブ`].filter(Boolean).join('・') : '';
 
+/** 保存日時を短く表す（今日なら時刻、今年なら月日、それより前なら年月日）。 */
 function fmtDate(ms) {
   const d = new Date(ms);
+  const now = new Date();
   const p = (n) => String(n).padStart(2, '0');
-  const sameYear = d.getFullYear() === new Date().getFullYear();
-  return `${sameYear ? '' : `${d.getFullYear()}/`}${d.getMonth() + 1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`;
+  if (d.toDateString() === now.toDateString()) return `${p(d.getHours())}:${p(d.getMinutes())}`;
+  if (d.getFullYear() === now.getFullYear()) return `${d.getMonth() + 1}/${d.getDate()}`;
+  return `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`;
 }
 
 const chip = (g) => el('span', { class: `chip${g.title ? '' : ' untitled'}`, style: `--c: var(--c-${g.color})` }, g.title);
@@ -136,7 +139,7 @@ function setCard(set) {
         'div',
         { class: 'grow' },
         el('div', { class: 'title-line' }, name, isOpen ? el('span', { class: 'badge' }, set.openHere ? 'このウィンドウ' : '開いています') : null),
-        el('div', { class: 'count' }, `${fmtCount(set.summary)} · ${fmtDate(set.updatedAt)}`),
+        el('div', { class: 'count', title: `更新: ${new Date(set.updatedAt).toLocaleString()}` }, `${fmtCount(set.summary)} · ${fmtDate(set.updatedAt)}`),
       ),
       el(
         'button',

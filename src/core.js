@@ -14,10 +14,18 @@ export function newId() {
 const isInt = (v) => Number.isInteger(v);
 const str = (v, fallback = '') => (typeof v === 'string' ? v : fallback);
 
-/** 開き直せない URL（空や javascript:）を除く。 */
+/**
+ * 開き直せない URL を除く。空・javascript: のほか、blob: と filesystem: はそれを作ったページを
+ * 閉じると無効になる一時的な URL なので、保存しても開き直せない。
+ */
 export function isRestorableUrl(url) {
   if (typeof url !== 'string' || !url) return false;
-  return !/^(javascript|about:blank$)/i.test(url);
+  return !/^(javascript:|blob:|filesystem:|about:blank$)/i.test(url);
+}
+
+/** タブの URL（読み込み途中なら、これから開く URL）。 */
+export function tabUrl(tab) {
+  return tab.pendingUrl || tab.url || '';
 }
 
 /**
@@ -32,8 +40,7 @@ export function captureWindow(win, tabs, groups) {
   const outTabs = [];
   let active = 0;
   for (const t of sorted) {
-    // 読み込み途中なら、これから開く URL を保存する
-    const url = t.pendingUrl || t.url || '';
+    const url = tabUrl(t);
     if (!isRestorableUrl(url)) continue;
     let groupKey = null;
     const g = t.groupId >= 0 ? byId.get(t.groupId) : null;

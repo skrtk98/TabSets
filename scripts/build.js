@@ -1,5 +1,5 @@
 // 配布用の zip（dist/tab-sets-<version>.zip）を作る。依存パッケージは使わない。
-// 入れるのは拡張機能の動作に要るファイル（manifest.json・icons・src）と LICENSE。
+// 入れるのは拡張機能の動作に要るファイル（manifest.json・_locales・icons・src）と LICENSE。
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { deflateRawSync } from 'node:zlib';
@@ -34,7 +34,7 @@ function walk(dir) {
       return statSync(p).isDirectory() ? walk(p) : [p];
     });
 }
-const files = [join(root, 'manifest.json'), join(root, 'LICENSE'), ...walk(join(root, 'icons')), ...walk(join(root, 'src'))].map((p) =>
+const files = [join(root, 'manifest.json'), join(root, 'LICENSE'), ...walk(join(root, '_locales')), ...walk(join(root, 'icons')), ...walk(join(root, 'src'))].map((p) =>
   relative(root, p).split(sep).join('/'),
 );
 

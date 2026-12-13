@@ -118,3 +118,12 @@ test('normalizeState: 使えないタブを除いても、アクティブなタ�
   const w = st.sets[0].windows[0];
   assert.equal(w.tabs[w.active].url, 'https://a/');
 });
+
+test('isRestorableUrl: 作ったページを閉じると無効になる一時的な URL は保存しない', () => {
+  for (const u of ['blob:https://a.example/123', 'filesystem:https://a.example/x', 'javascript:void(0)', 'about:blank', '']) {
+    assert.equal(core.isRestorableUrl(u), false, u);
+  }
+  for (const u of ['https://a.example/', 'chrome://settings/', 'file:///tmp/a.pdf', 'about:newtab']) {
+    assert.equal(core.isRestorableUrl(u), true, u);
+  }
+});

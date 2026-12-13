@@ -40,13 +40,14 @@ async function normalWindows() {
   return (await chrome.windows.getAll({ windowTypes: ['normal'] })).filter((w) => !w.incognito);
 }
 
-/** ウィンドウを写し取る。tabIds は写し取ったタブ（「保存して閉じる」で閉じてよいタブ）。 */
+/** ウィンドウを写し取る。tabIds は保存したタブ（「保存して閉じる」で閉じてよいタブ）。開き直せないタブは含めない。 */
 async function captureWindowWithIds(windowId) {
   const win = await chrome.windows.get(windowId);
   if (win.incognito) throw new Error('シークレットウィンドウは保存できません');
   const tabs = await chrome.tabs.query({ windowId });
   const groups = await chrome.tabGroups.query({ windowId });
-  return { snapshot: core.captureWindow(win, tabs, groups), tabIds: tabs.map((t) => t.id) };
+  const saved = tabs.filter((t) => core.isRestorableUrl(core.tabUrl(t)));
+  return { snapshot: core.captureWindow(win, tabs, groups), tabIds: saved.map((t) => t.id) };
 }
 
 const captureWindowById = async (windowId) => (await captureWindowWithIds(windowId)).snapshot;
@@ -73,7 +74,8 @@ function linkWindows(setId, windowIds) {
 }
 
 /**
- * 保存したタブを閉じる。保存のあいだに増えたタブがあるウィンドウは、そのタブを残すためにウィンドウごとは閉じない。
+ * 保存したタブを閉じる。保存しなかったタブ（開き直せない URL や、保存のあいだに増えたタブ）があるウィンドウは、
+ * そのタブを残すためにウィンドウごとは閉じない。
  * ほかにウィンドウが残らないなら、先に新しいウィンドウを開く（ブラウザーが終了しないように）。
  */
 async function closeSaved(captured) {
