@@ -1,0 +1,321 @@
+:root {
+  --bg: #fff;
+  --fg: #202124;
+  --muted: #5f6368;
+  --line: #dadce0;
+  --hover: #f1f3f4;
+  --accent: #1a73e8;
+  --c-grey: #5f6368;
+  --c-blue: #1a73e8;
+  --c-red: #d93025;
+  --c-yellow: #f9ab00;
+  --c-green: #188038;
+  --c-pink: #d01884;
+  --c-purple: #9334e6;
+  --c-cyan: #007b83;
+  --c-orange: #fa903e;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #202124;
+    --fg: #e8eaed;
+    --muted: #9aa0a6;
+    --line: #3c4043;
+    --hover: #2d2e31;
+    --accent: #8ab4f8;
+    --c-grey: #bdc1c6;
+    --c-blue: #8ab4f8;
+    --c-red: #f28b82;
+    --c-yellow: #fdd663;
+    --c-green: #81c995;
+    --c-pink: #ff8bcb;
+    --c-purple: #d7aefb;
+    --c-cyan: #78d9ec;
+    --c-orange: #fcad70;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  width: 360px;
+  font: 13px/1.4 system-ui, 'Segoe UI', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+.section-head {
+  margin: 10px 12px 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.error {
+  margin: 8px 12px 0;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--c-red) 15%, transparent);
+  color: var(--c-red);
+}
+
+.empty {
+  margin: 4px 12px 8px;
+  color: var(--muted);
+}
+
+.btn {
+  border: 1px solid var(--line);
+  background: transparent;
+  border-radius: 6px;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--hover);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.btn.primary {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.mini {
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0;
+  flex: none;
+}
+
+.mini:hover {
+  background: var(--line);
+  color: var(--fg);
+}
+
+/* チップ（Chrome のグループの見た目に寄せる） */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 220px;
+  padding: 1px 8px;
+  border-radius: 8px;
+  background: var(--c);
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (prefers-color-scheme: dark) {
+  .chip {
+    color: #202124;
+  }
+}
+
+.chip.untitled {
+  min-width: 18px;
+  min-height: 18px;
+}
+
+.count {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* 保存 */
+.save {
+  padding: 2px 12px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.save .section-head,
+section > .section-head {
+  margin: 10px 0 6px;
+}
+
+section > .section-head {
+  margin-left: 12px;
+}
+
+.scope {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 8px;
+}
+
+.scope label {
+  cursor: pointer;
+}
+
+.name,
+.rename {
+  width: 100%;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+}
+
+.rename {
+  padding: 1px 6px;
+  border-color: var(--accent);
+}
+
+.buttons {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.buttons .btn {
+  flex: 1;
+  padding: 5px 8px;
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.btn.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 85%, var(--fg));
+}
+
+body.busy {
+  cursor: progress;
+}
+
+body.busy button {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* 保存したセット */
+.sets {
+  list-style: none;
+  margin: 0;
+  padding: 0 8px 10px;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.set {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-bottom: 6px;
+}
+
+.set.is-open {
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--line));
+}
+
+.set-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+}
+
+.set-row .grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.title-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.set-name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: text;
+}
+
+.badge {
+  flex: none;
+  font-size: 10px;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent);
+}
+
+.details {
+  padding: 0 10px 8px 34px;
+}
+
+.win-head {
+  margin: 4px 0 2px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.tree,
+.tree ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tree .group {
+  margin: 4px 0;
+}
+
+.group-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tree .group ul {
+  margin: 2px 0 0 6px;
+  padding-left: 8px;
+  border-left: 2px solid var(--c);
+}
+
+.tab {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fg);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.set-row .count {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

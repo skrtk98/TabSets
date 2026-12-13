@@ -1,0 +1,36 @@
+name: Release
+
+# v1.2.3 の形のタグを push すると、配布用の zip を作って GitHub Release に添付する
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm test
+      - run: npm run check
+      - name: Build (タグと manifest.json の版が一致しなければ失敗する)
+        run: npm run build
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+      - name: Release notes (CHANGELOG.md の該当する版の節)
+        run: |
+          ver="${GITHUB_REF_NAME#v}"
+          awk -v v="$ver" '
+            /^## / { on = index($0, "[" v "]") > 0; next }
+            on { print }
+          ' CHANGELOG.md > notes.md
+          test -s notes.md || echo "Tab Sets ${GITHUB_REF_NAME}" > notes.md
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --title "Tab Sets $GITHUB_REF_NAME" --notes-file notes.md --verify-tag

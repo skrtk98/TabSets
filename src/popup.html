@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>タブの保存と復元</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div id="error" class="error" role="alert" hidden></div>
+
+    <main>
+      <form id="save" class="save">
+        <h2 class="section-head">今のタブを保存</h2>
+        <div class="scope" role="radiogroup" aria-label="保存する範囲">
+          <label><input type="radio" name="scope" value="window" checked /> このウィンドウ <span class="count" id="count-window"></span></label>
+          <label><input type="radio" name="scope" value="all" /> すべてのウィンドウ <span class="count" id="count-all"></span></label>
+        </div>
+        <input id="name" class="name" aria-label="保存する名前" autocomplete="off" />
+        <div class="buttons">
+          <button class="btn primary" type="submit" name="action" value="save">保存</button>
+          <button class="btn" type="submit" name="action" value="close" title="保存してから、そのウィンドウを閉じます">保存して閉じる</button>
+        </div>
+      </form>
+
+      <section>
+        <h2 class="section-head">保存したセット</h2>
+        <ul id="sets" class="sets"></ul>
+      </section>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "tab-sets",
+  "version": "1.0.0",
+  "description": "ウィンドウのタブとタブグループを名前を付けて保存し、あとから開き直す Chrome / Edge 拡張機能",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/skrtk98/TabGroupManager.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "for f in src/*.js scripts/*.js; do node --check $f || exit 1; done",
+    "build": "node scripts/build.js",
+    "icons": "node scripts/make-icons.js"
+  }
+}
