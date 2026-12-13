@@ -14,4 +14,4 @@
 - すでに開いているセットは、新しく開かずにそのウィンドウを前に出す機能
 - 今の状態での上書き、名前の変更、削除、中身の確認
 
-[1.0.0]: https://github.com/skrtk98/TabGroupManager/releases/tag/v1.0.0
+[1.0.0]: https://github.com/skrtk98/TabSets/releases/tag/v1.0.0

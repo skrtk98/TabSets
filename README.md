@@ -37,7 +37,7 @@
 
 ## インストール
 
-1. [Releases](https://github.com/skrtk98/TabGroupManager/releases) から最新の `tab-sets-<版>.zip` をダウンロードし、展開します。
+1. [Releases](https://github.com/skrtk98/TabSets/releases) から最新の `tab-sets-<版>.zip` をダウンロードし、展開します。
 2. `chrome://extensions`（Edge は `edge://extensions`）を開きます。
 3. 「デベロッパー モード」をオンにします。
 4. 「パッケージ化されていない拡張機能を読み込む」で、展開したフォルダー（`manifest.json` があるフォルダー）を選びます。

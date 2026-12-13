@@ -38,4 +38,4 @@ Tab Sets（以下「本拡張機能」）が扱う情報と、その扱い方を
 
 ## 問い合わせ
 
-https://github.com/skrtk98/TabGroupManager/issues
+https://github.com/skrtk98/TabSets/issues

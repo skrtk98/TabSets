@@ -2,7 +2,7 @@ import * as core from './core.js';
 
 // v3（親グループ版）のデータとは別のキーに置く（上書きして消さないように）
 const STORAGE_KEY = 'tabSets';
-const warn = (...a) => console.warn('[TabGroupManager]', ...a);
+const warn = (...a) => console.warn('[TabSets]', ...a);
 
 let state = null;
 /** どのセットがどのウィンドウで開いているか（setId → windowId[]）。ブラウザーを閉じるまで覚える。 */

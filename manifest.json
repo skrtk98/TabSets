@@ -5,7 +5,7 @@
   "description": "ウィンドウのタブとタブグループをまとめて名前を付けて保存し、あとから新しいウィンドウで開き直します。",
   "version": "1.0.0",
   "minimum_chrome_version": "116",
-  "homepage_url": "https://github.com/skrtk98/TabGroupManager",
+  "homepage_url": "https://github.com/skrtk98/TabSets",
   "incognito": "not_allowed",
   "permissions": [
     "tabs",
